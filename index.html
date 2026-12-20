@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>SIHLE GOLD AI</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1c1a16;--gold:#d6aa4b;--gold2:#f0ce7c;--muted:#96918a;--line:#30291c;--green:#63c995;--red:#ee7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 15px calc(24px + env(safe-area-inset-bottom));}
+.app{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.brand{font-size:23px;letter-spacing:1.5px;font-weight:850;color:var(--gold)}.sub{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}.crown{border:1px solid var(--line);background:#211b10;color:var(--gold);border-radius:13px;padding:12px;font-size:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #31533e;background:#13251a;color:#8de0ac;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:700;letter-spacing:.6px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card{background:var(--panel);border:1px solid #25221c;border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:10px;letter-spacing:1px;text-transform:uppercase}.price{font-size:34px;font-weight:750;letter-spacing:-1px;margin:8px 0 3px}.gold{color:var(--gold)}.change{font-size:12px;color:var(--muted)}.chart{height:125px;width:100%;display:block;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#1b1a17;border-radius:13px;padding:13px}.metric b{display:block;font-size:20px;margin-top:7px}.section{font-size:12px;letter-spacing:1.4px;color:var(--gold);font-weight:750;margin:2px 0 12px}.signal{font-size:22px;font-weight:800;margin:5px 0}.signal.buy{color:var(--green)}.signal.sell{color:var(--red)}.signal.wait{color:var(--gold2)}.explain{font-size:12px;line-height:1.55;color:#c2bdb4}.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}button{border:0;border-radius:12px;padding:14px 12px;font-size:13px;font-weight:750;cursor:pointer}.primary{background:var(--gold);color:#17120a}.secondary{background:#29251d;color:#f2d48c;border:1px solid #514127}.danger{background:#2a1918;color:#f1a09b;border:1px solid #59302d}.full{width:100%;margin-top:10px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:10px;margin:0 0 6px}.field input{width:100%;background:#0d0d0d;border:1px solid #383126;border-radius:10px;color:#fff;padding:11px;font-size:14px}.trade{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #28241e;font-size:12px}.trade:last-child{border:0}.tag{font-size:9px;padding:4px 7px;border-radius:8px;background:#29251d;color:var(--gold2)}.foot{text-align:center;color:#706b62;font-size:10px;line-height:1.5;padding:14px 5px}.nav{position:sticky;bottom:0;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);display:flex;justify-content:space-around;border-top:1px solid #29251d;padding:12px 0 calc(8px + env(safe-area-inset-bottom));margin:15px -15px -24px}.nav span{font-size:10px;color:#a39b8d}.nav strong{display:block;color:var(--gold);font-size:15px;text-align:center;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">SIHLE GOLD AI</div><div class="sub">ARTIFICIAL INTELLIGENCE TERMINAL</div></div><div class="crown">♛</div></header>
+<div class="row"><span class="pill"><i class="dot"></i> PAPER MODE</span><span class="tiny muted" id="botStatus">BOT PAUSED</span></div>
+<section class="card">
+ <div class="row"><div><div class="tiny muted">SIMULATED INSTRUMENT</div><div style="font-weight:800;margin-top:4px">XAUUSD <span class="tag">M15</span></div></div><div class="tiny muted">DEMO FEED · NOT LIVE</div></div>
+ <div class="price" id="price">$2,650.00</div><div class="change" id="move">Waiting for simulation…</div>
+ <svg class="chart" id="chart" viewBox="0 0 340 125" preserveAspectRatio="none" aria-label="Simulated gold price chart"><path id="chartLine" d="" fill="none" stroke="#d6aa4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path id="chartFill" d="" fill="url(#fade)" opacity=".18"/><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d6aa4b"/><stop offset="1" stop-color="#d6aa4b" stop-opacity="0"/></linearGradient></defs></svg>
+</section>
+<div class="grid">
+ <div class="metric"><div class="tiny muted">PAPER BALANCE</div><b id="balance">$10,000.00</b></div>
+ <div class="metric"><div class="tiny muted">OPEN POSITIONS</div><b id="openCount">0 / 3</b></div>
+ <div class="metric"><div class="tiny muted">CLOSED P/L</div><b id="pnl">$0.00</b></div>
+ <div class="metric"><div class="tiny muted">WIN RATE</div><b id="winRate">—</b></div>
+</div>
+<section class="card">
+ <div class="section">AI + STRATEGY ANALYSIS</div>
+ <div class="row"><span class="tiny muted">CURRENT SIMULATED SIGNAL</span><span class="tag" id="confidence">WAITING</span></div>
+ <div class="signal wait" id="signal">WAIT</div>
+ <div class="explain" id="reason">Start the simulation to generate sample prices and calculate the strategy indicators.</div>
+ <div class="grid" style="margin-top:13px">
+  <div class="metric"><div class="tiny muted">EMA 9</div><b id="ema9">—</b></div>
+  <div class="metric"><div class="tiny muted">EMA 21</div><b id="ema21">—</b></div>
+  <div class="metric"><div class="tiny muted">RSI (14)</div><b id="rsi">—</b></div>
+  <div class="metric"><div class="tiny muted">TREND FILTER</div><b id="trend" style="font-size:14px">—</b></div>
+ </div>
+ <div class="btns"><button class="primary" id="start">START SIMULATION</button><button class="secondary" id="pause">PAUSE</button></div>
+ <button class="danger full" id="reset">RESET PAPER ACCOUNT</button>
+</section>
+<section class="card">
+ <div class="section">SIMULATION SETTINGS</div>
+ <div class="settings">
+  <div class="field"><label>MAX OPEN POSITIONS</label><input id="maxPos" type="number" min="1" max="3" value="3"></div>
+  <div class="field"><label>SIMULATED LOT SIZE</label><input id="lot" type="number" min=".01" max=".01" step=".01" value=".01" readonly></div>
+  <div class="field"><label>STOP LOSS ($)</label><input id="sl" type="number" min="1" value="5"></div>
+  <div class="field"><label>TAKE PROFIT ($)</label><input id="tp" type="number" min="1" value="8"></div>
+ </div>
+ <p class="explain">The strategy uses EMA 9/21 direction and RSI confirmation. The “AI” panel provides a rule-based explanation; it is not a trained AI model or a prediction service.</p>
+</section>
+<section class="card">
+ <div class="row"><div class="section" style="margin:0">TRADE HISTORY</div><span class="tiny muted" id="tradeTotal">0 TRADES</span></div>
+ <div id="history" class="explain" style="margin-top:12px">No simulated trades yet.</div>
+</section>
+<div class="foot">SIHLE GOLD AI · LEARNING SIMULATOR<br>All prices and trades are fictional. No broker connection, no real orders, no financial advice.</div>
+<nav class="nav"><span><strong>⌂</strong>Dashboard</span><span><strong>◈</strong>Analysis</span><span><strong>◷</strong>History</span><span><strong>⚙</strong>Settings</span></nav>
+</div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+let price=2650, prices=[2650], running=false, timer=null, balance=10000, closed=[], open=[], tick=0;
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function ema(arr,p){if(arr.length<p)return null;let k=2/(p+1),v=arr.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<arr.length;i++)v=arr[i]*k+v*(1-k);return v}
+function rsi(arr,p=14){if(arr.length<p+1)return null;let up=0,dn=0;for(let i=arr.length-p;i<arr.length;i++){let d=arr[i]-arr[i-1];if(d>0)up+=d;else dn-=d}if(dn===0)return 100;return 100-100/(1+(up/p)/(dn/p))}
+function draw(){let a=prices.slice(-55),lo=Math.min(...a),hi=Math.max(...a),span=Math.max(hi-lo,.1),pts=a.map((v,i)=>`${i*340/(a.length-1)},${112-(v-lo)/span*100}`).join(' ');$('chartLine').setAttribute('d','M'+pts);$('chartFill').setAttribute('d','M'+pts+' L340,125 L0,125 Z')}
+function update(){let e9=ema(prices,9),e21=ema(prices,21),rv=rsi(prices);$('price').textContent=money(price);$('move').textContent=(price-prices[0]>=0?'+':'')+money(price-prices[0])+' since start';$('balance').textContent=money(balance);$('openCount').textContent=open.length+' / '+Math.min(3,Math.max(1,+$('maxPos').value||3));$('pnl').textContent=money(closed.reduce((s,t)=>s+t.pnl,0));let wins=closed.filter(t=>t.pnl>0).length;$('winRate').textContent=closed.length?Math.round(wins/closed.length*100)+'%':'—';$('ema9').textContent=e9?e9.toFixed(2):'—';$('ema21').textContent=e21?e21.toFixed(2):'—';$('rsi').textContent=rv?rv.toFixed(1):'—';$('trend').textContent=e9&&e21?(e9>e21?'BULLISH':'BEARISH'):'BUILDING';draw();let sig='WAIT',why='Collecting enough simulated candles for indicator calculations.',cls='wait',conf='LOW';if(e9&&e21&&rv!==null){if(e9>e21&&rv>52&&rv<70){sig='BUY';cls='buy';conf='RULES ALIGNED';why='EMA 9 is above EMA 21 and RSI confirms positive momentum without being highly stretched.'}else if(e9<e21&&rv<48&&rv>30){sig='SELL';cls='sell';conf='RULES ALIGNED';why='EMA 9 is below EMA 21 and RSI confirms negative momentum without being highly stretched.'}else{why='The EMA trend and RSI confirmation are mixed or outside the strategy thresholds. The simulator waits rather than forcing a trade.';conf='NO CONFIRMATION'}}$('signal').textContent=sig;$('signal').className='signal '+cls;$('reason').textContent=why;$('confidence').textContent=conf}
+function closeTrade(t,exit,why){let direction=t.side==='BUY'?1:-1,pnl=(exit-t.entry)*direction*100*t.lot;balance+=pnl;closed.unshift({side:t.side,entry:t.entry,exit,pnl,why});}
+function step(){tick++;let drift=Math.sin(tick/8)*.35+(Math.random()-.49)*2.2;price=Math.max(1800,price+drift);prices.push(price);if(prices.length>150)prices.shift();let sl=Math.max(1,+$('sl').value||5),tp=Math.max(1,+$('tp').value||8);
+open=open.filter(t=>{let diff=(price-t.entry)*(t.side==='BUY'?1:-1);if(diff<=-sl){closeTrade(t,price,'SL');return false}if(diff>=tp){closeTrade(t,price,'TP');return false}return true});
+let e9=ema(prices,9),e21=ema(prices,21),rv=rsi(prices),side=e9&&e21&&rv!==null?(e9>e21&&rv>52&&rv<70?'BUY':e9<e21&&rv<48&&rv>30?'SELL':null):null;let cap=Math.min(3,Math.max(1,+$('maxPos').value||3));if(side&&open.length<cap&&!open.some(t=>t.side===side)){open.push({side,entry:price,lot:.01})}
+update();$('tradeTotal').textContent=closed.length+' TRADES';$('history').innerHTML=closed.length?closed.slice(0,8).map(t=>`<div class="trade"><span><b>${t.side}</b> · ${t.why}<br><span class="muted">${money(t.entry)} → ${money(t.exit)}</span></span><b style="color:${t.pnl>=0?'var(--green)':'var(--red)'}">${t.pnl>=0?'+':''}${money(t.pnl)}</b></div>`).join(''):'No simulated trades closed yet.'}
+function start(){if(running)return;running=true;$('botStatus').textContent='SIMULATION RUNNING';timer=setInterval(step,1100)}
+function pause(){running=false;clearInterval(timer);$('botStatus').textContent='BOT PAUSED'}
+$('start').onclick=start;$('pause').onclick=pause;$('reset').onclick=()=>{pause();price=2650;prices=[2650];balance=10000;closed=[];open=[];tick=0;update();$('history').textContent='No simulated trades yet.';$('tradeTotal').textContent='0 TRADES'};
+update();
+})();
+</script>
+</body>
+</html>
